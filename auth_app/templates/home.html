@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Welcome to the Home Page</h2>
+    {% for post in posts %}
+        <article>
+            <h3>
+                <a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a>
+            </h3>
+            <p>{{ post.text|linebreaksbr|truncatewords:30 }}</p> <small>Published on: {{ post.published_date }}</small>
+        </article>
+        <br>
+    {% empty %}
+        <p>There are no blog posts yet.</p>
+    {% endfor %}
+    <hr>
+    
+    {% if user.is_authenticated %}
+        <p class="welcome-msg">
+            Hi <strong>{{ user.username }}</strong> ({{ user.email }}), congratulations you are a verified authenticated user!
+        </p>
+        <a href=http://127.0.0.1:8000/blog/post/new/> Create Post</a>
+    {% else %}
+        <p>Please log in or sign up to continue.</p>
+    {% endif %}
+{% endblock %}
